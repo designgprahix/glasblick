@@ -155,10 +155,27 @@ ul,ol{list-style:none;padding:0}
 
 /* Vorteile */
 .green{background:var(--green)}
-.plus{padding-block:var(--gap)}
-.plus h2{font-size:clamp(46px,9vw,124px);line-height:.92;letter-spacing:-.045em}
-.plus ul{margin-top:clamp(48px,7vw,110px);display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(36px,4.5vw,72px) clamp(32px,8vw,140px)}
-.plus h3{font-size:clamp(23px,2.3vw,38px);line-height:1.08;margin-bottom:12px}.plus li p{max-width:46ch}
+/* Die Haustür geht auf (--o: 0 zu, 1 offen), das Licht fällt bis zu den Vorteilen */
+.plus{--o:1;--dh:clamp(460px,72vh,680px);overflow:clip;background:linear-gradient(#5fd637,var(--green) 60vh)}
+.welcome{position:relative;padding-top:clamp(96px,13vh,150px);display:grid;grid-template-columns:minmax(0,1fr) auto;gap:clamp(32px,6vw,90px);align-items:end}
+.welcome::before{content:"";position:absolute;right:calc(var(--pad) + var(--dh)*.2365);bottom:calc(var(--dh)*.45);width:calc(var(--dh)*2.1);aspect-ratio:1;translate:50% 50%;background:radial-gradient(closest-side,#fff3b8 0,#fff3b800);opacity:calc(.22 + var(--o)*.53)}
+.hello{position:relative;padding-bottom:clamp(48px,9vh,110px)}
+.plus h2{font-size:clamp(52px,9.4vw,128px);line-height:.92;letter-spacing:-.045em}
+.hello p{margin-top:26px;max-width:22ch;font-size:clamp(22px,2.2vw,32px);line-height:1.2;font-weight:540;letter-spacing:-.02em}
+.tuer{position:relative;height:var(--dh);aspect-ratio:520/1099;margin-right:clamp(0px,4vw,56px)}
+.tuer>img{position:absolute;inset:0;width:100%;height:100%;filter:drop-shadow(0 6px 14px #0004)}
+.flur,.blatt{position:absolute;left:7.3%;width:85.6%;top:3.3%;bottom:1%}
+.flur{overflow:hidden;background:url(flur.svg) 0 0/100% 100%;box-shadow:inset 0 0 40px #d98f1f66}
+.flur::after{content:"";position:absolute;inset:0;background:#2a1503;opacity:calc((1 - var(--o))*.25)}
+.flur p{opacity:calc(var(--o)*2.5 - 1.5);position:absolute;left:21%;width:50%;top:24%;font-weight:640;font-stretch:104%;font-size:calc(var(--dh)*.046);line-height:1.08;letter-spacing:-.03em}
+.blatt{perspective:calc(var(--dh)*2.2);perspective-origin:-60% 45%}
+.blatt i{position:absolute;inset:0;background:url(tuer-blatt.webp) 0 0/100% 100%;transform-origin:100% 50%;transform:rotateY(calc(var(--o)*-97deg));backface-visibility:visible;filter:brightness(calc(1 - var(--o)*.22))}
+.boden{position:relative;overflow:hidden;background:linear-gradient(#3fae1d,#4fc42b 26%,var(--green) 60%)}
+.schein{position:absolute;inset:0;opacity:var(--o);filter:blur(12px)}.schein::before{content:"";position:absolute;inset:-12px 0 0;background:linear-gradient(#fff2b0,#ffef9e99 45%,#fff2b000 96%);clip-path:polygon(calc(100% - var(--pad) - var(--dh)*.473 - clamp(0px,4vw,56px) + var(--dh)*.0345) 0,calc(100% - var(--pad) - clamp(0px,4vw,56px) - var(--dh)*.034) 0,104% 100%,-46% 100%)}
+.boden .wrap{position:relative;padding-block:clamp(56px,7vw,104px) var(--gap)}
+.plus ul{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(36px,4.5vw,68px) clamp(32px,8vw,120px)}
+.plus h3{font-size:clamp(26px,2.9vw,42px);line-height:1.05;margin-bottom:12px}.plus li p{max-width:44ch;font-size:clamp(17px,1.25vw,19px)}
+.plus .row{margin-top:clamp(44px,5vw,76px)}
 
 /* Einblicke: es wird Abend, die Lichter gehen an */
 .dusk{position:relative;height:100vh;height:100svh;min-height:600px;max-height:1120px;overflow:hidden}
@@ -234,6 +251,9 @@ ul,ol{list-style:none;padding:0}
 .steps.live h3{font-size:clamp(28px,8vw,40px)}.live li>div{grid-template-rows:1fr;opacity:1}
 .live .shade{background:linear-gradient(#000000c4,transparent 34%,transparent 52%,#000000e0 78%)}
 .tag{font-size:14px}.dim i{font-size:15px}
+.plus{--dh:clamp(400px,58svh,520px)}.welcome{grid-template-columns:minmax(0,1fr);gap:30px;padding-top:84px}.hello{padding:0}.tuer{justify-self:center;margin:0}
+.welcome::before{right:50%}.flur p{font-size:calc(var(--dh)*.05);width:54%}.blatt{perspective-origin:10% 45%}
+.schein::before{clip-path:polygon(calc(50% - var(--dh)*.2025) 0,calc(50% + var(--dh)*.2025) 0,150% 100%,-50% 100%)}
 .views,.care{grid-template-columns:minmax(0,1fr)}.view{height:62vw;max-height:440px}.view:nth-child(n){--w:0s}
 .dusk{height:min(92svh,760px)}.dusk-txt{left:var(--pad);width:auto;top:44px}.dusk-txt .warm{max-width:17ch}.dusk-ctl{justify-content:space-between;bottom:18px;gap:12px}
 .foot .cols{grid-template-columns:repeat(2,minmax(0,1fr))}
